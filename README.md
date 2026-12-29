@@ -139,7 +139,7 @@ Rscript scripts/benchmark.R                 # R vs Rcpp, parallel & experiment t
 | `scripts/` | Standalone CLI scripts (`check_queue.R`, `benchmark.R`) |
 | `_targets.R` | Full `targets` orchestration DAG with dynamic branching for DES and GSA strata |
 | `run.R` | Single-command entry point (`targets::tar_make()` + invariant checks + `testthat`) |
-| `tests/testthat/` | 13 test files matching every source module plus `test-e2e.R` |
+| `tests/testthat/` | 13 test files (12 matching source modules plus `test-e2e.R`) |
 | `tests/fixtures/baseline/` | Preserved baseline CSV fixtures (commit `e8f5631`) with SHA-256 manifest |
 | `results/tables/` | 43 generated CSV output tables |
 | `results/figures/` | 10 generated figures (PNG at 300 dpi and vector PDF) |
