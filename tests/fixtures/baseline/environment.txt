@@ -1,0 +1,8 @@
+baseline_commit: e8f563148b0ad95e9bd4bd36f4fdfa4076801bdb
+recorded_utc: 2026-12-20T08:55:23Z
+r_version: R version 4.4.1 (2024-06-14)
+platform: aarch64-apple-darwin20
+os: Darwin 25.6.0 arm64
+original_run_median_s: 7.904
+original_validate_queue_median_s: 5.438
+queue_share_pct: 68.80

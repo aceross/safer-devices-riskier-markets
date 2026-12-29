@@ -1,0 +1,7 @@
+"decision","family","n","evpi_pp","threshold_pp","action_win_pct"
+"pccp_exemption","uniform",3776,0.564876430357376,NA,71.6366525423729
+"capacity_relief","uniform",3776,0.409876736772982,0.936358080791388,50
+"pccp_exemption","concentrated",3947,0.493986515888515,NA,70.1292120597923
+"capacity_relief","concentrated",3947,0.422933118356056,1.07997857333497,49.9873321510008
+"pccp_exemption","log_uniform",3921,0.320861335338495,NA,79.4185156847743
+"capacity_relief","log_uniform",3921,0.254817027177853,0.634067035502294,49.9872481509819

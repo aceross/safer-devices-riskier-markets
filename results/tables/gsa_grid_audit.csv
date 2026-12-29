@@ -1,0 +1,2 @@
+"n_draws","n_low_xi_sd","grid_coarse","grid_fine","n_matched","n_mismatched","root_count_agreement","max_wait_diff","max_residual_coarse","max_residual_fine","solver_errors"
+256,128,801,4001,256,0,1,8.88178419700125e-15,1.42619249743348e-11,1.42619249743348e-11,0

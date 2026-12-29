@@ -1,0 +1,100 @@
+name: R-CI
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test-and-pipeline:
+    runs-on: ubuntu-latest
+    env:
+      GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
+      RENV_PATHS_CACHE: ~/.cache/R/renv
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up R (matching renv.lock)
+        uses: r-lib/actions/setup-r@v2
+        with:
+          r-version: '4.4.1'
+          use-public-rspm: true
+
+      - name: Install system libraries for R packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            libfreetype6-dev libpng-dev libtiff5-dev libjpeg-dev \
+            libharfbuzz-dev libfribidi-dev libfontconfig1-dev \
+            libglpk-dev libxml2-dev libicu-dev \
+            texlive-latex-base texlive-latex-extra texlive-pictures \
+            texlive-fonts-recommended ghostscript poppler-utils
+
+      - name: Cache renv library
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/R/renv
+            renv/library
+          key: ${{ runner.os }}-renv-${{ hashFiles('renv.lock') }}
+          restore-keys: |
+            ${{ runner.os }}-renv-
+
+      - name: Restore renv packages
+        shell: Rscript {0}
+        run: |
+          if (!requireNamespace("renv", quietly = TRUE)) install.packages("renv")
+          renv::restore(prompt = FALSE)
+
+      - name: Run testthat suite
+        run: Rscript tests/testthat.R
+
+      - name: Verify E2E verification artifact
+        shell: Rscript {0}
+        run: |
+          art <- jsonlite::fromJSON(
+            "results/e2e/verification-artifact.json",
+            simplifyVector = FALSE
+          )
+          stopifnot(
+            identical(art$overall_status, "PASS"),
+            identical(art$output_invariants$status, "PASS"),
+            length(art$baseline_tables) == 15L,
+            all(vapply(art$baseline_tables, `[[`, logical(1), "pass")),
+            all(vapply(art$qualifications, `[[`, logical(1), "passed")),
+            length(art$figures) == 4L,
+            isTRUE(identical(art$phase2_gsa$status, "PASS")),
+            art$phase2_gsa$solver_errors == 0L,
+            art$phase2_gsa$grid_audit_agreement == 1,
+            all(vapply(
+              art$figures,
+              function(r) {
+                isTRUE(
+                  r$png_valid && r$pdf_valid && r$serif_pdf &&
+                    r$no_titles && r$non_empty
+                )
+              },
+              logical(1)
+            ))
+          )
+
+      - name: Upload E2E verification artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-verification-artifact
+          path: results/e2e/verification-artifact.json
+          if-no-files-found: error
+
+      - name: Run targets pipeline and verify output invariants
+        shell: Rscript {0}
+        run: |
+          targets::tar_make()
+          print(targets::tar_read(checks_outputs), row.names = FALSE)
+          print(targets::tar_read(checks_gsa), row.names = FALSE)
+          stopifnot(
+            identical(targets::tar_read(checks_outputs)$status, "PASS"),
+            identical(targets::tar_read(checks_gsa)$status, "PASS")
+          )

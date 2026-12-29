@@ -1,0 +1,237 @@
+{
+  "schema_version": "2.0",
+  "artifact_type": "e2e_verification",
+  "baseline_commit": "e8f5631",
+  "manifest_sha256": "ca23e6612921c86dbbada1cfa74bc590ba7a6ef9817a1a57c191958ef1d34858",
+  "manifest_entries_verified": 15,
+  "baseline_tables": [
+    {
+      "table": "loss_limit.csv",
+      "rows_base": 101,
+      "rows_cur": 101,
+      "same_rows": true,
+      "numeric_cols_checked": 9,
+      "max_abs_diff": 2.77555756156289e-16,
+      "tolerance": 1e-11,
+      "pass": true
+    },
+    {
+      "table": "loss_finite.csv",
+      "rows_base": 306,
+      "rows_cur": 306,
+      "same_rows": true,
+      "numeric_cols_checked": 8,
+      "max_abs_diff": 5.55111512312578e-16,
+      "tolerance": 1e-11,
+      "pass": true
+    },
+    {
+      "table": "common_exposure.csv",
+      "rows_base": 101,
+      "rows_cur": 101,
+      "same_rows": true,
+      "numeric_cols_checked": 6,
+      "max_abs_diff": 3.33066907387547e-16,
+      "tolerance": 1e-11,
+      "pass": true
+    },
+    {
+      "table": "freeze_thresholds.csv",
+      "rows_base": 16,
+      "rows_cur": 16,
+      "same_rows": true,
+      "numeric_cols_checked": 6,
+      "max_abs_diff": 4.88498130835069e-15,
+      "tolerance": 1e-11,
+      "pass": true
+    },
+    {
+      "table": "fixed_wait_onsets.csv",
+      "rows_base": 4,
+      "rows_cur": 4,
+      "same_rows": true,
+      "numeric_cols_checked": 10,
+      "max_abs_diff": 2.8421709430404e-14,
+      "tolerance": 1e-11,
+      "pass": true
+    },
+    {
+      "table": "joint_input_check.csv",
+      "rows_base": 2,
+      "rows_cur": 2,
+      "same_rows": true,
+      "numeric_cols_checked": 10,
+      "max_abs_diff": 3.73034936274053e-14,
+      "tolerance": 1e-11,
+      "pass": true
+    },
+    {
+      "table": "rapid_fixed_wait.csv",
+      "rows_base": 1,
+      "rows_cur": 1,
+      "same_rows": true,
+      "numeric_cols_checked": 5,
+      "max_abs_diff": 3.5527136788005e-15,
+      "tolerance": 1e-11,
+      "pass": true
+    },
+    {
+      "table": "entry_pressure.csv",
+      "rows_base": 82,
+      "rows_cur": 82,
+      "same_rows": true,
+      "numeric_cols_checked": 29,
+      "max_abs_diff": 5.77315972805081e-15,
+      "tolerance": 1e-11,
+      "pass": true
+    },
+    {
+      "table": "multiple_roots.csv",
+      "rows_base": 3,
+      "rows_cur": 3,
+      "same_rows": true,
+      "numeric_cols_checked": 29,
+      "max_abs_diff": 2.22044604925031e-15,
+      "tolerance": 1e-11,
+      "pass": true
+    },
+    {
+      "table": "review_probability.csv",
+      "rows_base": 324,
+      "rows_cur": 324,
+      "same_rows": true,
+      "numeric_cols_checked": 16,
+      "max_abs_diff": 4.88498130835069e-15,
+      "tolerance": 1e-11,
+      "pass": true
+    },
+    {
+      "table": "desk_sensitivity.csv",
+      "rows_base": 20,
+      "rows_cur": 20,
+      "same_rows": true,
+      "numeric_cols_checked": 8,
+      "max_abs_diff": 7.63833440942108e-14,
+      "tolerance": 1e-11,
+      "pass": true
+    },
+    {
+      "table": "route_controls.csv",
+      "rows_base": 20,
+      "rows_cur": 20,
+      "same_rows": true,
+      "numeric_cols_checked": 13,
+      "max_abs_diff": 1.62203583897735e-13,
+      "tolerance": 1e-11,
+      "pass": true
+    },
+    {
+      "table": "fixed_adoption.csv",
+      "rows_base": 202,
+      "rows_cur": 202,
+      "same_rows": true,
+      "numeric_cols_checked": 29,
+      "max_abs_diff": 4.88498130835069e-15,
+      "tolerance": 1e-11,
+      "pass": true
+    },
+    {
+      "table": "planner_grid_minima.csv",
+      "rows_base": 18,
+      "rows_cur": 18,
+      "same_rows": true,
+      "numeric_cols_checked": 6,
+      "max_abs_diff": 4.71844785465692e-16,
+      "tolerance": 1e-11,
+      "pass": true
+    },
+    {
+      "table": "queue_validation.csv",
+      "rows_base": 24,
+      "rows_cur": 24,
+      "same_rows": true,
+      "numeric_cols_checked": 14,
+      "max_abs_diff": 1.4104273304838e-12,
+      "tolerance": 1e-10,
+      "pass": true
+    }
+  ],
+  "output_invariants": {
+    "checked_tables": 6,
+    "equilibrium_rows": 608,
+    "max_abs_residual": 1.22676796499022e-09,
+    "max_foc_error": 1.66533453693773e-15,
+    "max_mean_dependence_span": 1.11022302462516e-16,
+    "max_control_mismatch_days": 0,
+    "status": "PASS"
+  },
+  "phase2_gsa": {
+    "smoke_base_n": 64,
+    "strata": 2,
+    "total_draws": 256,
+    "solver_errors": 0,
+    "max_abs_residual": 1.16440190822686e-09,
+    "max_foc_error": 8.88178419700125e-16,
+    "grid_audit_draws": 32,
+    "grid_audit_agreement": 1,
+    "grid_audit_max_wait_diff": 2.13717932240343e-15,
+    "status": "PASS"
+  },
+  "qualifications": {
+    "q1_shared_exposure": {
+      "description": "ES slope flips sign as alternative route shares trigger",
+      "passed": true
+    },
+    "q2_v0_gate_freeze": {
+      "description": "Finite v=0 freeze disappears under gate delay",
+      "passed": true
+    },
+    "q3_review_prob_reversal": {
+      "description": "Lower omega_H reduces wait at desk 9, raises at desk 14",
+      "passed": true
+    },
+    "q4_non_uniqueness": {
+      "description": "Imposed-share inputs non-equilibrium; stress case has 3 roots",
+      "passed": true
+    },
+    "q5_rebound_vs_congestion": {
+      "description": "Rapid fixed-wait rebound vs interior coupled wait peak",
+      "passed": true
+    }
+  },
+  "figures": [
+    {
+      "stem": "shared_exposure",
+      "png_valid": true,
+      "pdf_valid": true,
+      "serif_pdf": true,
+      "no_titles": true,
+      "non_empty": true
+    },
+    {
+      "stem": "review_load",
+      "png_valid": true,
+      "pdf_valid": true,
+      "serif_pdf": true,
+      "no_titles": true,
+      "non_empty": true
+    },
+    {
+      "stem": "update_freeze",
+      "png_valid": true,
+      "pdf_valid": true,
+      "serif_pdf": true,
+      "no_titles": true,
+      "non_empty": true
+    },
+    {
+      "stem": "gsa_indices",
+      "png_valid": true,
+      "pdf_valid": true,
+      "serif_pdf": true,
+      "no_titles": true,
+      "non_empty": true
+    }
+  ],
+  "overall_status": "PASS"
+}

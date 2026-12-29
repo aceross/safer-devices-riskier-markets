@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use this code or numerical output dataset, please cite it as below."
+title: "Replication Code and Numerical Outputs for: Safer Devices, Riskier Markets: Technical Standards, Review Congestion, and Systemic Risk in Medical Devices and AI"
+type: software
+authors:
+  - family-names: Ceross
+    given-names: Aaron
+    orcid: "https://orcid.org/0000-0001-8863-6772"
+date-released: "2026-12-29"
+repository-code: "https://github.com/aceross/safer-devices-riskier-markets"
+url: "https://github.com/aceross/safer-devices-riskier-markets"
+license: "MIT AND CC-BY-4.0"
+preferred-citation:
+  type: article
+  title: "Safer Devices, Riskier Markets: Technical Standards, Review Congestion, and Systemic Risk in Medical Devices and AI"
+  authors:
+    - family-names: Ceross
+      given-names: Aaron
+      orcid: "https://orcid.org/0000-0001-8863-6772"
+  year: 2026
